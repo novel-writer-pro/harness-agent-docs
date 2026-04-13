@@ -1,0 +1,15 @@
+{
+  "task_type": "replace_me",
+  "input": {
+    "replace_me": "value"
+  },
+  "expected": {
+    "schema_valid": true,
+    "must_include": [],
+    "must_not_include": [],
+    "must_have_citations": true
+  },
+  "tags": [
+    "dev"
+  ]
+}

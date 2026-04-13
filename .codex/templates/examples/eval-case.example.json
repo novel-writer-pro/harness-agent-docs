@@ -1,0 +1,21 @@
+{
+  "task_type": "character_arc_analysis",
+  "input": {
+    "book_id": "book_001",
+    "character_name": "林澈"
+  },
+  "expected": {
+    "schema_valid": true,
+    "must_include": [
+      "turning_points"
+    ],
+    "must_not_include": [
+      "unsupported motive"
+    ],
+    "must_have_citations": true
+  },
+  "tags": [
+    "dev",
+    "golden"
+  ]
+}

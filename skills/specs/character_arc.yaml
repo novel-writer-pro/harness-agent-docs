@@ -1,0 +1,8 @@
+id: character_arc
+name: Character Arc
+version: 0.1.0
+description: Analyze a character arc across chapters with citations.
+task_types:
+  - character_arc_analysis
+recommended_tools:
+  - search_passages

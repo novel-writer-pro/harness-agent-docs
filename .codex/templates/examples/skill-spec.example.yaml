@@ -1,0 +1,79 @@
+id: character_arc
+name: Character Arc Analysis
+version: 0.1.0
+owner: skill-team
+
+task_types:
+  - character_arc_analysis
+
+scope:
+  applies_to:
+    - analyze character growth across chapters
+    - identify turning points and motivation changes
+  does_not_apply_to:
+    - pure quote lookup
+    - style-only analysis
+
+input_schema:
+  type: object
+  properties:
+    book_id:
+      type: string
+    character_name:
+      type: string
+    chapter_range:
+      type: array
+      items:
+        type: integer
+  required:
+    - book_id
+    - character_name
+
+output_schema:
+  type: object
+  properties:
+    character:
+      type: string
+    initial_state:
+      type: string
+    turning_points:
+      type: array
+      items:
+        type: object
+    final_state:
+      type: string
+    citations:
+      type: array
+      items:
+        type: object
+    confidence:
+      type: number
+    abstained:
+      type: boolean
+  required:
+    - character
+    - turning_points
+    - citations
+    - abstained
+
+recommended_tools:
+  - search_passages
+  - retrieve_summaries
+  - get_event_timeline
+
+method:
+  steps:
+    - identify relevant chapters and scenes
+    - collect key events involving the character
+    - detect motivation and relation changes
+    - synthesize turning points
+    - produce a grounded arc summary
+  notes:
+    - every major claim should have citations
+    - abstain when evidence is too sparse
+
+eval:
+  cases:
+    - must identify at least one turning point
+    - must include citations
+    - must not invent unsupported motives

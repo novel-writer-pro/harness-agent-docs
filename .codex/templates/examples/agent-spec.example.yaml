@@ -1,0 +1,87 @@
+id: novel-agent-v1
+name: Novel Agent
+version: 0.1.0
+owner: team-agent
+domain: novel-analysis
+
+task_definition:
+  solves:
+    - chapter_summary
+    - character_arc_analysis
+    - theme_analysis
+  does_not_solve:
+    - creative rewriting
+    - fully autonomous literary criticism without evidence
+  success_criteria:
+    - outputs structured JSON
+    - includes citations for key claims
+    - abstains when evidence is insufficient
+
+model:
+  primary: gpt-4.1
+  fallback: gpt-4.1-mini
+  small_model_router: gpt-4.1-mini
+
+skills:
+  - chapter_summary
+  - character_extraction
+  - event_extraction
+  - character_arc
+
+tools:
+  allowed:
+    - get_chapter
+    - search_passages
+    - retrieve_summaries
+    - get_event_timeline
+    - write_report_section
+  blocked:
+    - external_post
+  approval_required:
+    - publish_report
+
+workflow:
+  entry_node: LOAD_CONTEXT
+  nodes:
+    - LOAD_CONTEXT
+    - RETRIEVE_PASSAGES
+    - ANALYZE
+    - WRITE_REPORT
+  resumable: true
+
+state:
+  current_state_fields:
+    - book_id
+    - target_character
+    - retrieved_passage_ids
+    - extracted_event_ids
+    - report_section_ids
+  context_summary: required
+
+policy:
+  max_steps: 20
+  max_cost_usd: 5
+  max_runtime_seconds: 300
+  approval_mode: selective
+
+observability:
+  events:
+    - run_started
+    - tool_call_succeeded
+    - artifact_created
+    - run_completed
+  artifacts:
+    - retrieval_result
+    - analysis_result
+    - final_answer
+
+eval:
+  datasets:
+    - chapter-summary-dev
+    - character-arc-dev
+  golden_cases:
+    - arc_case_001
+    - arc_case_002
+  release_gate:
+    citation_present_rate: ">=95%"
+    schema_valid_rate: ">=99%"

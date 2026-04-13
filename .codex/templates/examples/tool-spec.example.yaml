@@ -1,0 +1,59 @@
+name: search_passages
+owner: retrieval-team
+description: Search relevant passages by semantic query and optional metadata filters.
+
+input_schema:
+  type: object
+  properties:
+    book_id:
+      type: string
+    query:
+      type: string
+    chapter_ids:
+      type: array
+      items:
+        type: integer
+    top_k:
+      type: integer
+      minimum: 1
+      maximum: 20
+  required:
+    - book_id
+    - query
+
+output_schema:
+  type: object
+  properties:
+    hits:
+      type: array
+      items:
+        type: object
+        properties:
+          chapter_id:
+            type: integer
+          scene_id:
+            type: string
+          excerpt:
+            type: string
+          score:
+            type: number
+          citation:
+            type: object
+  required:
+    - hits
+
+safety:
+  mode: read_only
+  approval_required: false
+  timeout_seconds: 15
+  retryable: true
+
+side_effect:
+  internal_write: false
+  external_side_effect: false
+
+observability:
+  log_arguments: true
+  result_summary:
+    - hit_count
+    - top_score

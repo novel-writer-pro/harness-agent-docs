@@ -1,0 +1,9 @@
+id: chapter_summary
+name: Chapter Summary
+version: 0.1.0
+description: Summarize a chapter with key plot points and citations.
+task_types:
+  - chapter_summary
+recommended_tools:
+  - get_chapter
+  - search_passages
