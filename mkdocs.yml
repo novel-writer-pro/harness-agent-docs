@@ -1,0 +1,153 @@
+site_name: Harness Agent Docs
+site_description: Harness Agent, Python native runtime, RAG, eval, and novel analysis documentation hub
+site_url: ""
+repo_name: harness-learning
+repo_url: ""
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: brown
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - scheme: slate
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+
+plugins:
+  - search
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+nav:
+  - 首页: index.md
+  - 阅读管理:
+      - 总索引: README.md
+  - 核心主线:
+      - 概览: core/index.md
+      - 01 Agent Foundations: core/01-agent-foundations.md
+      - 04 Tool Use, MCP And Runtime API: core/04-tooluse-mcp-and-runtime-api.md
+      - 06 Agent Product Engineering: core/06-agent-product-engineering.md
+      - 79 Architecture Review Checklist: core/79-architecture-review-checklist.md
+      - 80 Final Delivery Checklist: core/80-final-delivery-checklist.md
+  - 概念与总览:
+      - 02 LLM Stack And Training: core/02-llm-stack-and-training.md
+      - 05 Frameworks Comparison: core/05-frameworks-comparison.md
+      - 08 Practice Roadmap: core/08-practice-roadmap.md
+      - 09 Papers And Projects: core/09-papers-and-projects.md
+      - 77 Build Vs Buy Frameworks: core/77-build-vs-buy-frameworks.md
+      - 78 Glossary: core/78-glossary.md
+  - Python 原生实现:
+      - 概览: python-native/index.md
+      - 10 Native Python Agent Runtime: python-native/10-native-python-agent-runtime.md
+      - 11 Framework Capabilities Rebuilt Natively: python-native/11-framework-capabilities-rebuilt-natively.md
+      - 12 Python Best Practices: python-native/12-python-best-practices.md
+      - 13 Native Python Reference Implementation: python-native/13-native-python-reference-implementation.md
+      - 14 Native Python API Contracts: python-native/14-native-python-api-contracts.md
+      - 16 Native Python Code Walkthrough: python-native/16-native-python-code-walkthrough.md
+  - Skills / Tools / MCP:
+      - 概览: skills-tools/index.md
+      - 03 Skills, Skillkit And Knowledge: skills-tools/03-skills-skillkit-and-knowledge.md
+      - 18 Prompt And Skill Authoring Guide: skills-tools/18-prompt-and-skill-authoring-guide.md
+      - 19 Runtime Patterns And Anti-Patterns: skills-tools/19-runtime-patterns-and-anti-patterns.md
+      - 20 Provider Integration Patterns: skills-tools/20-provider-integration-patterns.md
+      - 21 Structured Output Design: skills-tools/21-structured-output-design.md
+      - 22 Tool Design Cookbook: skills-tools/22-tool-design-cookbook.md
+      - 23 Policy And Approval Design: skills-tools/23-policy-and-approval-design.md
+      - 30 Workflow And State Machines: skills-tools/30-workflow-and-state-machines.md
+      - 31 Multi-Agent Design: skills-tools/31-multi-agent-design.md
+      - 32 Human In The Loop Design: skills-tools/32-human-in-the-loop-design.md
+      - 40 Skillkit Architecture: skills-tools/40-skillkit-architecture.md
+      - 41 MCP Integration Guide: skills-tools/41-mcp-integration-guide.md
+      - 42 Web Search And Browser Tools: skills-tools/42-web-search-browser-tools.md
+      - 43 File And Code Tools: skills-tools/43-file-and-code-tools.md
+  - RAG / Memory / Graph:
+      - 概览: rag-memory/index.md
+      - 24 Memory Design: rag-memory/24-memory-design.md
+      - 25 Context Engineering: rag-memory/25-context-engineering.md
+      - 26 Retrieval Pipeline Patterns: rag-memory/26-retrieval-pipeline-patterns.md
+      - 27 Graph RAG And Knowledge Graph: rag-memory/27-graph-rag-and-knowledge-graph.md
+      - 28 Chunking And Indexing: rag-memory/28-chunking-and-indexing.md
+      - 29 Reranking And Retrieval Eval: rag-memory/29-reranking-and-retrieval-eval.md
+      - 61 Retrieval Debugging Playbook: rag-memory/61-retrieval-debugging-playbook.md
+  - 平台与工程:
+      - 概览: platform/index.md
+      - 33 Observability And Tracing: platform/33-observability-and-tracing.md
+      - 34 Cost Latency Optimization: platform/34-cost-latency-optimization.md
+      - 35 Caching Strategies: platform/35-caching-strategies.md
+      - 36 Queues, Workers And Scheduling: platform/36-queues-workers-and-scheduling.md
+      - 37 Database Schema Evolution: platform/37-database-schema-evolution.md
+      - 38 Artifact Storage And Versioning: platform/38-artifact-storage-and-versioning.md
+      - 39 Prompt Versioning And Experimentation: platform/39-prompt-versioning-and-experimentation.md
+      - 44 Sandbox And Security: platform/44-sandbox-and-security.md
+      - 45 Secrets And Config Management: platform/45-secrets-and-config-management.md
+      - 46 Auth And Multi-Tenant: platform/46-auth-and-multi-tenant.md
+      - 47 Team Collaboration And Review: platform/47-team-collaboration-and-review.md
+      - 48 API Design For Frontends: platform/48-api-design-for-frontends.md
+      - 49 CLI And Devtooling: platform/49-cli-and-devtooling.md
+      - 50 Local Dev Environment: platform/50-local-dev-environment.md
+      - 51 Deployment Architecture: platform/51-deployment-architecture.md
+      - 52 Release Management: platform/52-release-management.md
+      - 53 Incident Response: platform/53-incident-response.md
+      - 54 Benchmarking And Load Testing: platform/54-benchmarking-and-load-testing.md
+      - 55 Data Labeling And Golden Sets: platform/55-data-labeling-and-golden-sets.md
+      - 56 Synthetic Data Generation: platform/56-synthetic-data-generation.md
+      - 57 Fine-Tuning And Distillation: platform/57-fine-tuning-and-distillation.md
+      - 58 Small Model Routing: platform/58-small-model-routing.md
+      - 59 Model Selection Playbook: platform/59-model-selection-playbook.md
+      - 65 Product Metrics: platform/65-product-metrics.md
+      - 66 User Experience For Agent Products: platform/66-user-experience-for-agent-products.md
+      - 67 Reporting And Export: platform/67-reporting-and-export.md
+      - 68 Compliance And Audit: platform/68-compliance-and-audit.md
+  - 调试与诊断:
+      - 概览: debugging/index.md
+      - 60 Prompt Debugging Playbook: debugging/60-prompt-debugging-playbook.md
+      - 62 Tool Debugging Playbook: debugging/62-tool-debugging-playbook.md
+      - 63 Workflow Debugging Playbook: debugging/63-workflow-debugging-playbook.md
+      - 64 Failure Analysis Playbook: debugging/64-failure-analysis-playbook.md
+  - 小说拆书专项:
+      - 概览: novel/index.md
+      - 07 Novel Analysis Agent Blueprint: novel/07-novel-analysis-agent-blueprint.md
+      - 15 Novel Agent Data And RAG Design: novel/15-novel-agent-data-and-rag-design.md
+      - 17 Testing, Evals And Release: novel/17-testing-evals-and-release.md
+      - 69 Novel Agent Ingestion Pipeline: novel/69-novel-agent-ingestion-pipeline.md
+      - 70 Novel Agent Entity And Alias Resolution: novel/70-novel-agent-entity-and-alias-resolution.md
+      - 71 Novel Agent Event Timeline Design: novel/71-novel-agent-event-timeline-design.md
+      - 72 Novel Agent Character Arc Design: novel/72-novel-agent-character-arc-design.md
+      - 73 Novel Agent Theme And Style Analysis: novel/73-novel-agent-theme-and-style-analysis.md
+      - 74 Novel Agent Citation And Evidence: novel/74-novel-agent-citation-and-evidence.md
+      - 75 Novel Agent Eval Suite: novel/75-novel-agent-eval-suite.md
+      - 76 Novel Agent Roadmap: novel/76-novel-agent-roadmap.md
